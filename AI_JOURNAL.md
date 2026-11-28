@@ -161,3 +161,35 @@ Demo identities are still used.
 Settlement records the decision but does not
 initiate a real financial payment.
 Authentication and authorization are pending.
+
+## Entry 8 - Management Dashboard
+
+AI Request:
+Implement a dashboard for claim status counts,
+officer workload and outstanding financial liability.
+
+Accepted:
+- Dedicated dashboard controller and service.
+- Currency-based financial aggregation.
+- Active and completed officer workload counts.
+- Read-only database transactions.
+
+Design Decision:
+Use claimed amounts for pending claims and approved
+amounts for approved but unsettled claims.
+
+Reason:
+Provide an estimated view of outstanding exposure
+without mixing different currencies.
+
+Trade-off:
+In-memory aggregation is sufficient for the small
+assessment dataset. Production would use database
+aggregation queries and suitable indexes.
+
+Verification:
+Record actual dashboard API test results here.
+
+Limitations:
+The exposure calculation is simplified.
+Authentication and authorization are pending.
