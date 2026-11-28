@@ -124,3 +124,40 @@ Verification:
 Temporary Limitation:
 Fixed demo claimant identity is used.
 Authentication and authorization are pending.
+
+## Entry 7 - Claims Officer Workflow
+
+AI Request:
+Implement the complete insurance claim lifecycle,
+officer assignment, information requests,
+approval, rejection and settlement.
+
+Accepted:
+- Separate ClaimWorkflowService.
+- PATCH endpoints for claim status changes.
+- Business rules for valid status transitions.
+- Assigned officer and claim ownership checks.
+- Transactional status updates and history records.
+
+Design Decision:
+Use action-specific API endpoints instead of
+allowing unrestricted status modifications.
+
+Reason:
+Each claim operation has different business rules
+and validation requirements.
+
+Verification:
+- Officer assignment tested.
+- Additional information request tested.
+- Customer information response tested.
+- Claim approval and settlement tested.
+- Claim history retrieved successfully.
+- Invalid status transition returned HTTP 409.
+- Property claim rejection tested.
+
+Limitations:
+Demo identities are still used.
+Settlement records the decision but does not
+initiate a real financial payment.
+Authentication and authorization are pending.
