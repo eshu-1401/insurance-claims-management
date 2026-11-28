@@ -188,8 +188,44 @@ assessment dataset. Production would use database
 aggregation queries and suitable indexes.
 
 Verification:
-Record actual dashboard API test results here.
+Verification:
+- Dashboard API returned HTTP 200 OK.
+- Total claims: 3.
+- Outstanding claims: 1.
+- Unassigned claims: 1.
+- Settled claims: 1.
+- Rejected claims: 1.
 
 Limitations:
 The exposure calculation is simplified.
 Authentication and authorization are pending.
+
+## Entry 9 - Authentication and Authorization
+
+AI Request:
+Implement Spring Security with database-backed
+authentication and role-based access control.
+
+Accepted:
+- BCrypt password encoding.
+- HTTP Basic authentication.
+- Stateless security configuration.
+- Endpoint-level role restrictions.
+- Authenticated Principal instead of fixed identities.
+
+Design Decision:
+Use HTTP Basic for the local assessment rather
+than introducing JWT token management.
+
+Reason:
+Reduce implementation complexity while demonstrating
+authentication, authorization and ownership checks.
+
+Verification:
+Record actual security test results here.
+
+Limitations:
+Demo credentials are for local testing only.
+Production requires HTTPS, secure credential
+management, appropriate CSRF protection and
+a production-grade identity solution.

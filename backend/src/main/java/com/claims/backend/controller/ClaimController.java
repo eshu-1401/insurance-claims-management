@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -18,38 +19,38 @@ public class ClaimController {
 
     private final ClaimService claimService;
 
-    // Temporary identity for local demonstration.
-    // Replace with authenticated user in security phase.
-    private static final String DEMO_CLAIMANT =
-            "customer@example.com";
-
     public ClaimController(ClaimService claimService) {
         this.claimService = claimService;
     }
 
     @PostMapping
     public ResponseEntity<ClaimResponse> submitClaim(
-            @Valid @RequestBody ClaimRequest request) {
+            @Valid @RequestBody ClaimRequest request,
+            Principal principal) {
 
         ClaimResponse response = claimService.submitClaim(
-                request, DEMO_CLAIMANT);
+                request, principal.getName());
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
     }
 
     @GetMapping("/my")
-    public ResponseEntity<List<ClaimResponse>> getMyClaims() {
+    public ResponseEntity<List<ClaimResponse>> getMyClaims(
+            Principal principal) {
 
         return ResponseEntity.ok(
-                claimService.getMyClaims(DEMO_CLAIMANT));
+                claimService.getMyClaims(
+                        principal.getName()));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ClaimResponse> getClaimById(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Principal principal) {
 
         return ResponseEntity.ok(
-                claimService.getClaimById(id, DEMO_CLAIMANT));
+                claimService.getClaimById(
+                        id, principal.getName()));
     }
 }

@@ -8,39 +8,58 @@ import com.claims.backend.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class DataInitializer {
 
     @Bean
     public CommandLineRunner initializeUsers(
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
 
         return args -> {
 
-            if (userRepository.findByEmail(
-                    "customer@example.com").isEmpty()) {
+            createDemoUser(
+                    userRepository,
+                    passwordEncoder,
+                    "Demo Customer",
+                    "customer@example.com",
+                    "Customer@123",
+                    Role.CLAIMANT);
 
-                User customer = new User();
-                customer.setName("Demo Customer");
-                customer.setEmail("customer@example.com");
-                customer.setPasswordHash("LOGIN_DISABLED");
-                customer.setRole(Role.CLAIMANT);
-
-                userRepository.save(customer);
-            }
-
-            if (userRepository.findByEmail(
-                    "officer@example.com").isEmpty()) {
-
-                User officer = new User();
-                officer.setName("Demo Claims Officer");
-                officer.setEmail("officer@example.com");
-                officer.setPasswordHash("LOGIN_DISABLED");
-                officer.setRole(Role.CLAIMS_OFFICER);
-
-                userRepository.save(officer);
-            }
+            createDemoUser(
+                    userRepository,
+                    passwordEncoder,
+                    "Demo Claims Officer",
+                    "officer@example.com",
+                    "Officer@123",
+                    Role.CLAIMS_OFFICER);
         };
+    }
+
+    private void createDemoUser(
+            UserRepository repository,
+            PasswordEncoder encoder,
+            String name,
+            String email,
+            String password,
+            Role role) {
+
+        User user = repository.findByEmail(email)
+                .orElseGet(User::new);
+
+        if (user.getId() == null ||
+                "LOGIN_DISABLED".equals(
+                        user.getPasswordHash())) {
+
+            user.setName(name);
+            user.setEmail(email);
+            user.setPasswordHash(
+                    encoder.encode(password));
+            user.setRole(role);
+
+            repository.save(user);
+        }
     }
 }

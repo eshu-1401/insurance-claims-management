@@ -6,14 +6,13 @@ import com.claims.backend.service.DashboardService;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+
 @RestController
 @RequestMapping("/api/officer/dashboard")
 public class DashboardController {
 
     private final DashboardService dashboardService;
-
-    private static final String DEMO_OFFICER =
-            "officer@example.com";
 
     public DashboardController(
             DashboardService dashboardService) {
@@ -22,8 +21,10 @@ public class DashboardController {
     }
 
     @GetMapping
-    public DashboardResponse getDashboard() {
+    public DashboardResponse getDashboard(
+            Principal principal) {
 
-        return dashboardService.getDashboard(DEMO_OFFICER);
+        return dashboardService.getDashboard(
+                principal.getName());
     }
 }
