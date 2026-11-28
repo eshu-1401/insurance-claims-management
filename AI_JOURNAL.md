@@ -66,3 +66,61 @@ Verification:
 - Successfully tested through Postman.
 - Received HTTP 200 OK.
 - Application status returned as UP.
+
+
+## Entry 5 - Database and Domain Modeling
+
+AI Request:
+Design the database entities, relationships
+and claim lifecycle statuses.
+
+Accepted:
+- User, Claim and ClaimHistory entities.
+- Enum-based roles, claim types and statuses.
+- BigDecimal for financial amounts.
+- Optimistic locking using @Version.
+- Currency and market fields for APAC claims.
+- Automatic creation and update timestamps.
+
+Design Decision:
+Use file-based H2 instead of in-memory H2
+to retain claim data after application restarts.
+
+Trade-off:
+H2 and automatic schema updates are suitable
+for local demonstration. Production would use
+a managed database and versioned migrations.
+
+Pending:
+Authentication, authorization, claim transition
+validation and currency-based liability reporting.
+
+## Entry 6 - Claim Submission APIs
+
+AI Request:
+Generate repositories, DTOs, service logic
+and REST APIs for insurance claims.
+
+Accepted:
+- Spring Data JPA repositories.
+- Java records for DTOs.
+- Constructor dependency injection.
+- Transactional claim and history creation.
+- Bean validation for request data.
+
+Issue:
+GET /api/claims returned 405 Method Not Allowed.
+
+Resolution:
+Used POST /api/claims for claim submission
+and GET /api/claims/my for claim retrieval.
+
+Verification:
+- Claim ID 1 stored successfully.
+- Customer claims retrieved with HTTP 200 OK.
+- Individual claim retrieval tested.
+- Negative claim amount validation tested.
+
+Temporary Limitation:
+Fixed demo claimant identity is used.
+Authentication and authorization are pending.
