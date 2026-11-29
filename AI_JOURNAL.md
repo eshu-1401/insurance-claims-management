@@ -257,9 +257,45 @@ Use a separate test database to avoid modifying
 existing demonstration claims.
 
 Verification:
-Record the actual Maven test results.
+Verification:
+- Executed Maven clean test.
+- Total tests executed: 10.
+- Failures: 0.
+- Errors: 0.
+- Skipped: 0.
+- BUILD SUCCESS.
+- Separate in-memory test database configured.
 
 Limitations:
 Full HTTP integration tests, concurrent update
 tests and comprehensive security regression
 tests remain future improvements.
+
+## Entry 11 - Angular Frontend and Customer Portal
+
+AI Request:
+Implement the Angular login page, authenticated
+API communication and customer claims portal.
+
+Accepted:
+- Angular standalone components.
+- Angular HttpClient for REST communication.
+- Development proxy for backend integration.
+- In-memory authentication credentials.
+- Separate authentication and claims services.
+- Customer claim submission and tracking UI.
+
+Issue:
+PowerShell blocked execution of ng.ps1.
+
+Resolution:
+Used ng.cmd without modifying Windows
+execution policy settings.
+
+Design Decision:
+Use a straightforward component-based UI
+to prioritize functional assessment requirements.
+
+Verification:
+- Angular application started successfully.
+- Customer and officer login verified.

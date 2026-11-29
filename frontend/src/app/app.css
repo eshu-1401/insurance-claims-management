@@ -1,0 +1,170 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #172b4d;
+}
+
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  background: #123b65;
+  color: white;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.brand strong {
+  display: block;
+  font-size: 17px;
+}
+
+.brand small {
+  color: #64748b;
+}
+
+.login-container {
+  min-height: 78vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  background: white;
+  padding: 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px #172b4d0c;
+}
+
+.eyebrow {
+  color: #2563a6;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+h1 {
+  margin: 12px 0;
+  font-size: 30px;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #2563a6;
+}
+
+.primary-button {
+  width: 100%;
+  background: #123b65;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 14px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #205783;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.demo-info {
+  text-align: center;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 25px;
+  padding-top: 20px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.dashboard {
+  max-width: 1100px;
+  min-height: 70vh;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.profile-card {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-top: 25px;
+}
+
+.logout-button {
+  background: white;
+  color: #123b65;
+  border: 1px solid #123b65;
+  padding: 10px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+  font-size: 12px;
+}

@@ -1,0 +1,115 @@
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon">IC</div>
+    <div>
+      <strong>Insurance Claims</strong>
+      <small>Management System</small>
+    </div>
+  </div>
+
+  <button
+    *ngIf="user"
+    class="logout-button"
+    (click)="logout()">
+    Logout
+  </button>
+</header>
+
+<main>
+
+  <div class="login-container" *ngIf="!user">
+
+    <div class="login-card">
+
+      <span class="eyebrow">CLAIMS PORTAL</span>
+
+      <h1>Welcome back</h1>
+
+      <p class="subtitle">
+        Sign in to manage your insurance claims.
+      </p>
+
+      <form (ngSubmit)="login()">
+
+        <label for="email">Email address</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          autocomplete="username"
+          required>
+
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required>
+
+        <div class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <button
+          class="primary-button"
+          type="submit"
+          [disabled]="loading">
+
+          {{ loading ? 'Signing in...' : 'Sign in' }}
+
+        </button>
+
+      </form>
+
+      <div class="demo-info">
+        Insurance Claims Management
+        <br>
+        Motor and Property Insurance
+      </div>
+
+    </div>
+
+  </div>
+
+  <section class="dashboard" *ngIf="user">
+
+    <span class="eyebrow">
+      {{ user.role === 'CLAIMANT'
+        ? 'CUSTOMER PORTAL'
+        : 'OFFICER PORTAL' }}
+    </span>
+
+    <h1>Welcome, {{ user.name }}</h1>
+
+    <p>You have successfully signed in.</p>
+    <app-customer
+  *ngIf="user.role === 'CLAIMANT'">
+</app-customer>
+
+    <div class="profile-card"
+     *ngIf="user.role === 'CLAIMS_OFFICER'">
+      <h3>Account details</h3>
+
+      <p><strong>Name:</strong> {{ user.name }}</p>
+
+      <p><strong>Email:</strong> {{ user.email }}</p>
+
+      <p><strong>Role:</strong> {{ user.role }}</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Insurance Claims Management System |
+  Assessment Demonstration
+</footer>
