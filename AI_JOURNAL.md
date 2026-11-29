@@ -222,10 +222,44 @@ Reduce implementation complexity while demonstrating
 authentication, authorization and ownership checks.
 
 Verification:
-Record actual security test results here.
+Verification:
+- Unauthenticated request returned HTTP 401.
+- Customer login returned HTTP 200.
+- Customer claims retrieval returned HTTP 200.
+- Customer accessing officer dashboard returned HTTP 403.
+- Officer dashboard access returned HTTP 200.
+- Incorrect password returned HTTP 401.
 
 Limitations:
 Demo credentials are for local testing only.
 Production requires HTTPS, secure credential
 management, appropriate CSRF protection and
 a production-grade identity solution.
+
+## Entry 10 - Automated Backend Testing
+
+AI Request:
+Generate automated tests for claim submission,
+claim workflow and business rule validation.
+
+Accepted:
+- JUnit 5 for automated testing.
+- Mockito for repository dependencies.
+- Positive and negative test scenarios.
+- Separate in-memory test database.
+
+Design Decision:
+Isolate service-level business logic using mocked
+repositories to make unit tests fast and repeatable.
+
+Additional Protection:
+Use a separate test database to avoid modifying
+existing demonstration claims.
+
+Verification:
+Record the actual Maven test results.
+
+Limitations:
+Full HTTP integration tests, concurrent update
+tests and comprehensive security regression
+tests remain future improvements.
