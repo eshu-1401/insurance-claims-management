@@ -1,0 +1,293 @@
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.summary-card,
+.panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.summary-card span {
+  display: block;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.summary-card strong {
+  display: block;
+  font-size: 30px;
+  color: #123b65;
+  margin-top: 10px;
+}
+
+.panel {
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 16px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+.muted {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.status-grid div {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 7px;
+}
+
+.status-grid span {
+  font-size: 13px;
+  color: #64748b;
+  display: block;
+}
+
+.status-grid strong {
+  font-size: 23px;
+  display: block;
+  margin-top: 8px;
+}
+
+.financial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.money-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.money-row strong {
+  color: #123b65;
+  font-size: 20px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+button {
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: #123b65;
+  color: white;
+  border: 1px solid #123b65;
+}
+
+.secondary {
+  background: white;
+  color: #123b65;
+  border: 1px solid #cbd5e1;
+}
+
+.approve {
+  background: #166534;
+  color: white;
+  border: 1px solid #166534;
+}
+
+.reject {
+  background: #b91c1c;
+  color: white;
+  border: 1px solid #b91c1c;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #e2e8f0;
+}
+
+.submitted,
+.under_review {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.info_required {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.approved,
+.settled {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: white;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+}
+
+.detail-grid p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.action-form {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.message {
+  padding: 15px;
+  margin: 16px 0;
+  border-radius: 7px;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.timeline {
+  border-left: 2px solid #cbd5e1;
+  margin: 20px 10px;
+  padding-left: 20px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 10px 0 20px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 14px;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: #123b65;
+}
+
+.timeline-item small {
+  color: #64748b;
+}
+
+@media (max-width: 750px) {
+  .summary-grid,
+  .status-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .financial-grid,
+  .detail-grid,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    flex-wrap: wrap;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}

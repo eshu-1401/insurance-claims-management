@@ -1,0 +1,435 @@
+
+<div *ngIf="dashboard as d">
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <span>Total claims</span>
+      <strong>{{ d.totalClaims }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Outstanding claims</span>
+      <strong>{{ d.outstandingClaims }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Unassigned claims</span>
+      <strong>{{ d.unassignedClaims }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Settled claims</span>
+      <strong>{{ d.settledClaims }}</strong>
+    </div>
+
+  </div>
+
+  <section class="panel">
+
+    <h2>Claim status overview</h2>
+
+    <div class="status-grid">
+
+      <div>
+        <span>Submitted</span>
+        <strong>{{ d.submittedClaims }}</strong>
+      </div>
+
+      <div>
+        <span>Under review</span>
+        <strong>{{ d.underReviewClaims }}</strong>
+      </div>
+
+      <div>
+        <span>Information required</span>
+        <strong>{{ d.informationRequiredClaims }}</strong>
+      </div>
+
+      <div>
+        <span>Approved</span>
+        <strong>{{ d.approvedClaims }}</strong>
+      </div>
+
+      <div>
+        <span>Rejected</span>
+        <strong>{{ d.rejectedClaims }}</strong>
+      </div>
+
+      <div>
+        <span>Settled</span>
+        <strong>{{ d.settledClaims }}</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="financial-grid">
+
+    <section class="panel">
+
+      <h2>Outstanding liability</h2>
+      <p class="muted">Estimated exposure by currency</p>
+
+      <div
+        class="money-row"
+        *ngFor="let item of d.outstandingLiability | keyvalue">
+
+        <span>{{ item.key }}</span>
+
+        <strong>
+          {{ item.value | number:'1.2-2' }}
+        </strong>
+
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <h2>Recorded settlements</h2>
+      <p class="muted">Settlement totals by currency</p>
+
+      <div
+        class="money-row"
+        *ngFor="let item of d.settledAmounts | keyvalue">
+
+        <span>{{ item.key }}</span>
+
+        <strong>
+          {{ item.value | number:'1.2-2' }}
+        </strong>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <section class="panel">
+
+    <h2>Officer workload</h2>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Officer</th>
+            <th>Total assigned</th>
+            <th>Active</th>
+            <th>Settled</th>
+            <th>Rejected</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let officer of d.officerWorkload">
+            <td>{{ officer.officerName }}</td>
+            <td>{{ officer.totalAssigned }}</td>
+            <td>{{ officer.activeClaims }}</td>
+            <td>{{ officer.settledClaims }}</td>
+            <td>{{ officer.rejectedClaims }}</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
+
+<div class="message success" *ngIf="successMessage">
+  {{ successMessage }}
+</div>
+
+<div class="message error" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+<section class="panel">
+
+  <div class="panel-header">
+
+    <div>
+      <h2>Manage insurance claims</h2>
+      <p class="muted">Review and process customer claims.</p>
+    </div>
+
+    <button class="secondary" (click)="loadData()">
+      Refresh
+    </button>
+
+  </div>
+
+  <div class="filters">
+
+    <input
+      [(ngModel)]="searchText"
+      placeholder="Search by claim ID, policy or customer">
+
+    <select [(ngModel)]="statusFilter">
+
+      <option value="ALL">All statuses</option>
+      <option value="SUBMITTED">Submitted</option>
+      <option value="UNDER_REVIEW">Under review</option>
+      <option value="INFO_REQUIRED">Information required</option>
+      <option value="APPROVED">Approved</option>
+      <option value="REJECTED">Rejected</option>
+      <option value="SETTLED">Settled</option>
+
+    </select>
+
+  </div>
+
+  <div class="table-wrapper">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Policy</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let claim of filteredClaims">
+
+          <td>#{{ claim.id }}</td>
+
+          <td>{{ claim.claimantName }}</td>
+
+          <td>{{ claim.policyNumber }}</td>
+
+          <td>{{ claim.claimType }}</td>
+
+          <td>
+            {{ claim.currency }}
+            {{ claim.claimAmount | number:'1.2-2' }}
+          </td>
+
+          <td>
+            <span
+              class="status"
+              [ngClass]="claim.status.toLowerCase()">
+
+              {{ claim.status.replace('_', ' ') }}
+
+            </span>
+          </td>
+
+          <td>
+            <button
+              class="secondary"
+              (click)="viewClaim(claim)">
+              Review
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p *ngIf="filteredClaims.length === 0">
+      No matching claims found.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="panel" *ngIf="selectedClaim as claim">
+
+  <div class="panel-header">
+
+    <h2>Claim #{{ claim.id }} — Review</h2>
+
+    <button class="secondary" (click)="closeDetails()">
+      Close
+    </button>
+
+  </div>
+
+  <div class="detail-grid">
+
+    <p><strong>Customer:</strong> {{ claim.claimantName }}</p>
+
+    <p><strong>Policy:</strong> {{ claim.policyNumber }}</p>
+
+    <p><strong>Type:</strong> {{ claim.claimType }}</p>
+
+    <p><strong>Status:</strong> {{ claim.status }}</p>
+
+    <p><strong>Incident date:</strong> {{ claim.incidentDate }}</p>
+
+    <p><strong>Market:</strong> {{ claim.market }}</p>
+
+    <p>
+      <strong>Claim amount:</strong>
+      {{ claim.currency }}
+      {{ claim.claimAmount | number:'1.2-2' }}
+    </p>
+
+    <p>
+      <strong>Approved amount:</strong>
+      {{ claim.approvedAmount !== null
+          ? claim.currency + ' ' + claim.approvedAmount
+          : 'Not approved' }}
+    </p>
+
+    <p>
+      <strong>Assigned officer:</strong>
+      {{ claim.officerName || 'Not assigned' }}
+    </p>
+
+  </div>
+
+  <p>
+    <strong>Description:</strong>
+    {{ claim.description }}
+  </p>
+
+  <div class="actions">
+
+    <button
+      *ngIf="claim.status === 'SUBMITTED'
+             && !claim.officerName"
+      class="primary"
+      [disabled]="saving"
+      (click)="assignClaim()">
+      Assign to me
+    </button>
+
+    <ng-container
+      *ngIf="claim.status === 'UNDER_REVIEW'">
+
+      <button
+        class="secondary"
+        [disabled]="saving"
+        (click)="chooseAction('request-info')">
+        Request information
+      </button>
+
+      <button
+        class="approve"
+        [disabled]="saving"
+        (click)="chooseAction('approve')">
+        Approve claim
+      </button>
+
+      <button
+        class="reject"
+        [disabled]="saving"
+        (click)="chooseAction('reject')">
+        Reject claim
+      </button>
+
+    </ng-container>
+
+    <button
+      *ngIf="claim.status === 'APPROVED'"
+      class="approve"
+      [disabled]="saving"
+      (click)="chooseAction('settle')">
+      Record settlement
+    </button>
+
+  </div>
+
+  <p class="muted" *ngIf="claim.status === 'INFO_REQUIRED'">
+    Waiting for additional information from the customer.
+  </p>
+
+  <form
+    class="action-form"
+    *ngIf="action"
+    (ngSubmit)="submitAction()">
+
+    <h3>{{ action.replace('-', ' ') | titlecase }}</h3>
+
+    <div *ngIf="action === 'approve'">
+
+      <label>Approved amount ({{ claim.currency }})</label>
+
+      <input
+        type="number"
+        name="approvedAmount"
+        [(ngModel)]="approvedAmount"
+        min="0.01"
+        [max]="claim.claimAmount"
+        step="0.01"
+        required>
+
+    </div>
+
+    <label>Remarks / Reason</label>
+
+    <textarea
+      name="remarks"
+      [(ngModel)]="remarks"
+      rows="4"
+      maxlength="2000"
+      placeholder="Enter remarks..."
+      required>
+    </textarea>
+
+    <div class="actions">
+
+      <button
+        class="primary"
+        type="submit"
+        [disabled]="saving">
+
+        {{ saving ? 'Processing...' : 'Confirm action' }}
+
+      </button>
+
+      <button
+        class="secondary"
+        type="button"
+        [disabled]="saving"
+        (click)="action = ''">
+        Cancel
+      </button>
+
+    </div>
+
+  </form>
+
+  <h3>Claim activity history</h3>
+
+  <div class="timeline">
+
+    <div
+      class="timeline-item"
+      *ngFor="let event of history">
+
+      <strong>
+        {{ event.newStatus.replace('_', ' ') }}
+      </strong>
+
+      <p>{{ event.remarks }}</p>
+
+      <small>
+        {{ event.changedBy }} |
+        {{ event.changedAt | date:'medium' }}
+      </small>
+
+    </div>
+
+  </div>
+
+</section>

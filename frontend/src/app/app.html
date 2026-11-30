@@ -94,16 +94,9 @@
   *ngIf="user.role === 'CLAIMANT'">
 </app-customer>
 
-    <div class="profile-card"
-     *ngIf="user.role === 'CLAIMS_OFFICER'">
-      <h3>Account details</h3>
-
-      <p><strong>Name:</strong> {{ user.name }}</p>
-
-      <p><strong>Email:</strong> {{ user.email }}</p>
-
-      <p><strong>Role:</strong> {{ user.role }}</p>
-    </div>
+  <app-officer
+  *ngIf="user.role === 'CLAIMS_OFFICER'">
+</app-officer>
 
   </section>
 

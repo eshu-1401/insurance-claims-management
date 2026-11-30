@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Customer } from './customer/customer';
+import { Officer } from './officer/officer';
 
 import {
   AuthService,
@@ -12,10 +13,11 @@ import {
 @Component({
   selector: 'app-root',
   standalone: true,
- imports: [
+imports: [
     CommonModule,
     FormsModule,
-    Customer
+    Customer,
+    Officer
 ],
   templateUrl: './app.html',
   styleUrl: './app.css'
